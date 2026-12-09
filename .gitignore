@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.log
+logs/
+.env
+data/
+demo_inputs/
+demo_report.pdf

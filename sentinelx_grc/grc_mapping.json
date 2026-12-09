@@ -1,0 +1,617 @@
+{
+  "_meta": {
+    "schema_version": 1,
+    "created": "2026-12-05",
+    "evidence": {
+      "mitre": "RAN against official ATT&CK STIX data (see docs/grc/verification_mitre.json); re-run scripts/verify_grc_ids.py after any change",
+      "nist_csf": "SRC: checked by Ahmed Yasser on 2026-12-06 against NIST CSWP 29 (CSF 2.0); ISO/IEC 27001:2022 Annex A titles (isms.online, advisera lists); impact and rationale: docs/grc_methodology.md section 4 with the CIC-IDS2017 and UNSW-NB15 dataset descriptions",
+      "iso27001": "SRC: checked by Ahmed Yasser on 2026-12-06 against NIST CSWP 29 (CSF 2.0); ISO/IEC 27001:2022 Annex A titles (isms.online, advisera lists); impact and rationale: docs/grc_methodology.md section 4 with the CIC-IDS2017 and UNSW-NB15 dataset descriptions",
+      "impact": "DECLARED and reviewed by Ahmed Yasser on 2026-12-06"
+    },
+    "scope": "Maps a predicted attack FAMILY to governance references. Flows carry no asset value, user or payload, so the mapping says what the behaviour resembles, not that the technique was used. Mapping keys are dataset families (CIC-IDS2017 and UNSW-NB15 profiles).",
+    "version": "1.0",
+    "curation": {
+      "drafted_by": "AI assistant for the security engineer, from public knowledge",
+      "human_review": {
+        "reviewer": "Ahmed Yasser",
+        "date": "2026-12-06",
+        "source": "NIST CSWP 29 (CSF 2.0); ISO/IEC 27001:2022 Annex A titles (isms.online, advisera lists); impact and rationale: docs/grc_methodology.md section 4 with the CIC-IDS2017 and UNSW-NB15 dataset descriptions",
+        "scope": [
+          "nist_csf",
+          "iso27001",
+          "control_names",
+          "impact",
+          "rationale"
+        ]
+      },
+      "source_check": {
+        "by": "an AI assistant",
+        "date": "2026-12-06",
+        "checks": [
+          {
+            "item": "nist_csf",
+            "result": "8 of 8 category codes and names match (DE.AE, DE.CM, ID.RA, PR.AA, PR.IR, PR.PS, RS.AN, RS.MA)",
+            "source": "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0, 2024-02-26, nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+          },
+          {
+            "item": "iso27001",
+            "result": "13 of 13 control numbers and titles match (A.5.7 A.5.17 A.5.24 A.5.25 A.5.26 A.8.5 A.8.6 A.8.8 A.8.16 A.8.20 A.8.22 A.8.26 A.8.28)",
+            "source": "two public lists (isms.online/iso-27001/annex-a, advisera.com/iso27001/annex-a-controls); the licensed ISO text was not consulted"
+          },
+          {
+            "item": "control_names",
+            "result": "21 of 21 names in controls_catalog.json match the sources above (letter case differs on some public lists)",
+            "source": "NIST CSWP 29 and the two public ISO lists above"
+          },
+          {
+            "item": "mitre",
+            "result": "23 of 23 technique IDs and names match ATT&CK v20.1; tactic labels in the mapping are all within the official tactics of the mapped techniques",
+            "source": "mitre-attack/attack-stix-data enterprise-attack.json via scripts/verify_grc_ids.py (docs/grc/verification_mitre.json)"
+          }
+        ],
+        "observations": [
+          "Not verifiable from sources, so left DECLARED: impact values, rationale texts, likelihood bands and level cut-offs.",
+          "Judgement, not fact: UNSW 'Analysis' covers more than active scanning; the single T1595 mapping is a simplification.",
+          "Judgement: OtherAttack and Generic have impact 2 while Unknown_Anomaly has 3; reconnaissance families have no CIA letters.",
+          "Mapping says what a behaviour resembles; flow records cannot show that a technique was actually used."
+        ],
+        "note": "comparison against published sources by an assistant; not a human review"
+      },
+      "review_history": [
+        {
+          "reviewer": "Ahmed Yasser",
+          "date": "2026-12-06",
+          "source": "NIST CSWP 29 (CSF 2.0, 2026-02-26 edition); ISO/IEC 27001:2022 Annex A titles (isms.online, advisera lists); MITRE ATT&CK v20.1",
+          "scope": [
+            "nist_csf",
+            "iso27001",
+            "control_names"
+          ]
+        },
+        {
+          "reviewer": "Ahmed Yasser",
+          "date": "2026-12-06",
+          "source": "NIST CSWP 29 (CSF 2.0, 2024-02-26 edition); ISO/IEC 27001:2022 Annex A titles (isms.online, advisera lists); MITRE ATT&CK v20.1",
+          "scope": [
+            "nist_csf",
+            "iso27001",
+            "control_names"
+          ]
+        },
+        {
+          "reviewer": "Ahmed Yasser",
+          "date": "2026-12-06",
+          "source": "superseded: this entry was recorded with a placeholder source; the current human_review record replaces it",
+          "scope": [
+            "nist_csf",
+            "iso27001",
+            "control_names",
+            "impact",
+            "rationale"
+          ],
+          "superseded": true
+        }
+      ]
+    }
+  },
+  "PortScan": {
+    "mitre": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning"
+      }
+    ],
+    "tactic": "Discovery / Reconnaissance",
+    "nist_csf": [
+      "DE.CM"
+    ],
+    "iso27001": [
+      "A.8.16",
+      "A.8.20"
+    ],
+    "impact": 2,
+    "cia": [],
+    "rationale": "Many destination ports from one source in a short window enumerates services; no direct damage.",
+    "flow_evidence_limit": "A flow cannot show whether the target answered or whether the scan was authorised (vulnerability scanner, monitoring).",
+    "recommended_actions": [
+      "Detect: alert on high destination-port diversity from a single source",
+      "Contain: block or rate-limit the scanning source",
+      "Eradicate: close unneeded exposed services",
+      "Recover: review firewall rules and re-baseline normal scan noise"
+    ]
+  },
+  "BruteForce": {
+    "mitre": [
+      {
+        "id": "T1110.001",
+        "name": "Password Guessing"
+      }
+    ],
+    "tactic": "Credential Access",
+    "nist_csf": [
+      "PR.AA"
+    ],
+    "iso27001": [
+      "A.5.17",
+      "A.8.5"
+    ],
+    "impact": 3,
+    "cia": [
+      "C"
+    ],
+    "rationale": "FTP-Patator and SSH-Patator produce repeated short authentication flows to ports 21 and 22.",
+    "flow_evidence_limit": "Flows do not show whether any login succeeded; impact assumes the guess may have worked.",
+    "recommended_actions": [
+      "Detect: alert on repeated short flows to authentication services",
+      "Contain: lock out accounts and block the source",
+      "Eradicate: enforce MFA and strong credentials",
+      "Recover: reset credentials that may be exposed"
+    ]
+  },
+  "DoS": {
+    "mitre": [
+      {
+        "id": "T1499",
+        "name": "Endpoint Denial of Service"
+      }
+    ],
+    "tactic": "Impact",
+    "nist_csf": [
+      "PR.IR",
+      "DE.CM"
+    ],
+    "iso27001": [
+      "A.8.6",
+      "A.8.20"
+    ],
+    "impact": 4,
+    "cia": [
+      "A"
+    ],
+    "rationale": "Hulk, GoldenEye, slowloris and Slowhttptest exhaust a single web endpoint.",
+    "flow_evidence_limit": "A flow record cannot separate endpoint exhaustion from network flooding; the technique is chosen from the dataset description.",
+    "recommended_actions": [
+      "Detect: monitor request and packet rate anomalies per endpoint",
+      "Contain: apply rate limiting and WAF rules",
+      "Eradicate: block attacking sources",
+      "Recover: verify capacity and service health"
+    ]
+  },
+  "DDoS": {
+    "mitre": [
+      {
+        "id": "T1498",
+        "name": "Network Denial of Service"
+      }
+    ],
+    "tactic": "Impact",
+    "nist_csf": [
+      "PR.IR",
+      "DE.CM"
+    ],
+    "iso27001": [
+      "A.8.6",
+      "A.8.20"
+    ],
+    "impact": 4,
+    "cia": [
+      "A"
+    ],
+    "rationale": "Traffic flooding intended to exhaust service or network capacity.",
+    "flow_evidence_limit": "The testbed has few attacker IPs (D-001), so distributed origin is a dataset label, not something the flows prove; application-layer versus network-layer cannot be told from flows.",
+    "recommended_actions": [
+      "Detect: monitor aggregate volume and source diversity",
+      "Contain: engage upstream provider or CDN scrubbing",
+      "Eradicate: filter malicious source ranges",
+      "Recover: restore services and review capacity planning"
+    ]
+  },
+  "WebAttack": {
+    "mitre": [
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application"
+      }
+    ],
+    "tactic": "Initial Access",
+    "nist_csf": [
+      "PR.PS"
+    ],
+    "iso27001": [
+      "A.8.26",
+      "A.8.28"
+    ],
+    "impact": 4,
+    "cia": [
+      "C",
+      "I"
+    ],
+    "rationale": "Web brute force, XSS and SQL injection target an exposed web application.",
+    "flow_evidence_limit": "Three sub-types are merged into one family and flows have no HTTP payload, so the sub-type is not recoverable.",
+    "recommended_actions": [
+      "Detect: review web server logs and WAF alerts for the flagged window",
+      "Contain: block offending sources and enable WAF rules",
+      "Eradicate: patch vulnerable code and validate input",
+      "Recover: review data exposure and rotate secrets"
+    ]
+  },
+  "Botnet": {
+    "mitre": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol"
+      }
+    ],
+    "tactic": "Command and Control",
+    "nist_csf": [
+      "DE.AE"
+    ],
+    "iso27001": [
+      "A.8.16",
+      "A.5.7"
+    ],
+    "impact": 4,
+    "cia": [
+      "C",
+      "I"
+    ],
+    "rationale": "Periodic flows from a compromised host to a controller resemble C2 beaconing over a standard protocol.",
+    "flow_evidence_limit": "Beaconing is inferred from flow statistics only; no destination reputation or payload is available.",
+    "recommended_actions": [
+      "Detect: look for periodic beaconing and known C2 destinations",
+      "Contain: isolate the suspected host",
+      "Eradicate: remove malware and block C2 indicators",
+      "Recover: reimage the host and rotate credentials"
+    ]
+  },
+  "Infiltration": {
+    "mitre": [
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer"
+      },
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery"
+      }
+    ],
+    "tactic": "Command and Control / Discovery",
+    "nist_csf": [
+      "DE.AE",
+      "RS.AN"
+    ],
+    "iso27001": [
+      "A.8.8",
+      "A.5.24"
+    ],
+    "impact": 5,
+    "cia": [
+      "C",
+      "I"
+    ],
+    "rationale": "The dataset describes a payload delivered to a victim followed by internal scanning from that victim.",
+    "flow_evidence_limit": "Very few rows (low_n); the mapping rests on the dataset description, not on what the flows show.",
+    "recommended_actions": [
+      "Detect: correlate inbound transfers with internal scanning from the same host",
+      "Contain: isolate affected hosts and segments",
+      "Eradicate: remove implants and close the entry vector",
+      "Recover: rebuild systems and run a post-incident review"
+    ]
+  },
+  "Heartbleed": {
+    "mitre": [
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application"
+      },
+      {
+        "id": "T1212",
+        "name": "Exploitation for Credential Access"
+      }
+    ],
+    "tactic": "Initial Access / Credential Access",
+    "nist_csf": [
+      "DE.AE",
+      "RS.AN"
+    ],
+    "iso27001": [
+      "A.8.8",
+      "A.5.24"
+    ],
+    "impact": 5,
+    "cia": [
+      "C"
+    ],
+    "rationale": "Exploitation of a TLS library flaw leaks server memory, including keys and credentials.",
+    "flow_evidence_limit": "A handful of rows; every metric for this family is low_n and a detection is indicative only.",
+    "recommended_actions": [
+      "Detect: alert on abnormal TLS heartbeat sizes and volumes",
+      "Contain: restrict access to the vulnerable service",
+      "Eradicate: patch the TLS library and reissue certificates and keys",
+      "Recover: rotate credentials and sessions exposed by the service"
+    ]
+  },
+  "OtherAttack": {
+    "mitre": [],
+    "tactic": "Unclassified",
+    "nist_csf": [
+      "DE.AE"
+    ],
+    "iso27001": [
+      "A.8.16"
+    ],
+    "impact": 2,
+    "cia": [],
+    "rationale": "Fallback for attack families without a specific entry, including unmapped dataset labels.",
+    "flow_evidence_limit": "No technique is claimed; an analyst must classify the activity.",
+    "recommended_actions": [
+      "Detect: review the flow context of the incident",
+      "Contain: monitor the source",
+      "Triage: analyst review, then add a specific mapping if the family recurs"
+    ]
+  },
+  "Unknown_Anomaly": {
+    "mitre": [],
+    "tactic": "Unclassified",
+    "nist_csf": [
+      "DE.AE",
+      "RS.MA"
+    ],
+    "iso27001": [
+      "A.5.25",
+      "A.5.26"
+    ],
+    "impact": 3,
+    "cia": [],
+    "rationale": "Raised by an unsupervised detector (Isolation Forest or autoencoder) without a supervised family.",
+    "flow_evidence_limit": "Held-out-family evaluation is a proxy, not zero-day validation (PROTOCOL 8.3); expect false alerts.",
+    "recommended_actions": [
+      "Detect: preserve flow records and surrounding context",
+      "Contain: isolate the host if the behaviour persists",
+      "Triage: analyst review and label for future retraining"
+    ]
+  },
+  "Reconnaissance": {
+    "mitre": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning"
+      },
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery"
+      }
+    ],
+    "tactic": "Reconnaissance / Discovery",
+    "nist_csf": [
+      "DE.CM"
+    ],
+    "iso27001": [
+      "A.8.16",
+      "A.8.20"
+    ],
+    "impact": 2,
+    "cia": [],
+    "rationale": "UNSW reconnaissance traffic probes hosts and services before an attack; no direct damage.",
+    "flow_evidence_limit": "A flow cannot show whether the probe was authorised or whether the target answered.",
+    "recommended_actions": [
+      "Detect: alert on probing patterns from a single source",
+      "Contain: block or rate-limit the probing source",
+      "Eradicate: close unneeded exposed services",
+      "Recover: review firewall rules and re-baseline scan noise"
+    ]
+  },
+  "Analysis": {
+    "mitre": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning"
+      }
+    ],
+    "tactic": "Reconnaissance",
+    "nist_csf": [
+      "DE.CM"
+    ],
+    "iso27001": [
+      "A.8.16",
+      "A.8.20"
+    ],
+    "impact": 2,
+    "cia": [],
+    "rationale": "UNSW Analysis groups port scans, spam and web-file probing; treated as reconnaissance (provisional).",
+    "flow_evidence_limit": "Heterogeneous category: the behaviours inside it differ, so one technique is only a coarse fit.",
+    "recommended_actions": [
+      "Detect: review which sub-behaviour triggered the alert",
+      "Contain: monitor or rate-limit the source",
+      "Triage: analyst review; split the family if it recurs"
+    ]
+  },
+  "Fuzzers": {
+    "mitre": [
+      {
+        "id": "T1595.002",
+        "name": "Vulnerability Scanning"
+      }
+    ],
+    "tactic": "Reconnaissance",
+    "nist_csf": [
+      "DE.CM",
+      "ID.RA"
+    ],
+    "iso27001": [
+      "A.8.8",
+      "A.8.16"
+    ],
+    "impact": 3,
+    "cia": [],
+    "rationale": "Fuzzing sends malformed or random input to find vulnerabilities; closest ATT&CK match is vulnerability scanning.",
+    "flow_evidence_limit": "Flows show volume and timing, not whether inputs were malformed.",
+    "recommended_actions": [
+      "Detect: alert on bursts of malformed or varied requests to one service",
+      "Contain: rate-limit the source and enable WAF or protocol validation",
+      "Eradicate: fix input-handling flaws that the fuzzing exposes",
+      "Recover: review service stability and logs after the burst"
+    ]
+  },
+  "Exploits": {
+    "mitre": [
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application"
+      },
+      {
+        "id": "T1203",
+        "name": "Exploitation for Client Execution"
+      },
+      {
+        "id": "T1210",
+        "name": "Exploitation of Remote Services"
+      }
+    ],
+    "tactic": "Initial Access / Execution / Lateral Movement",
+    "nist_csf": [
+      "DE.AE",
+      "RS.AN"
+    ],
+    "iso27001": [
+      "A.8.8",
+      "A.5.24"
+    ],
+    "impact": 4,
+    "cia": [
+      "C",
+      "I"
+    ],
+    "rationale": "UNSW Exploits are attempts to use known vulnerabilities; impact is 4 because flows do not show whether the exploit succeeded.",
+    "flow_evidence_limit": "Which vulnerability, and whether it worked, cannot be read from flow statistics.",
+    "recommended_actions": [
+      "Detect: alert on exploit-like payload sizes and unusual service interactions",
+      "Contain: isolate the targeted service",
+      "Eradicate: apply patches or virtual patching",
+      "Recover: verify integrity and monitor for recurrence"
+    ]
+  },
+  "Shellcode": {
+    "mitre": [
+      {
+        "id": "T1190",
+        "name": "Exploit Public-Facing Application"
+      },
+      {
+        "id": "T1203",
+        "name": "Exploitation for Client Execution"
+      }
+    ],
+    "tactic": "Initial Access / Execution",
+    "nist_csf": [
+      "DE.AE",
+      "RS.AN"
+    ],
+    "iso27001": [
+      "A.8.8",
+      "A.5.24"
+    ],
+    "impact": 5,
+    "cia": [
+      "C",
+      "I",
+      "A"
+    ],
+    "rationale": "Shellcode is the payload that gives code execution after an exploit; treated as an actual-compromise indicator.",
+    "flow_evidence_limit": "Flows cannot show the payload; the family comes from the dataset label only.",
+    "recommended_actions": [
+      "Detect: correlate with exploit alerts and unusual outbound connections",
+      "Contain: isolate the host",
+      "Eradicate: remove implants and patch the entry vector",
+      "Recover: rebuild the host and rotate credentials"
+    ]
+  },
+  "Worms": {
+    "mitre": [
+      {
+        "id": "T1210",
+        "name": "Exploitation of Remote Services"
+      }
+    ],
+    "tactic": "Lateral Movement",
+    "nist_csf": [
+      "DE.AE",
+      "RS.MA"
+    ],
+    "iso27001": [
+      "A.8.8",
+      "A.8.22"
+    ],
+    "impact": 5,
+    "cia": [
+      "C",
+      "I",
+      "A"
+    ],
+    "rationale": "Self-propagating malware spreads by exploiting remote services on other hosts.",
+    "flow_evidence_limit": "Propagation is inferred from fan-out patterns, not observed directly.",
+    "recommended_actions": [
+      "Detect: alert on one host contacting many peers with exploit-like traffic",
+      "Contain: segment the network and isolate infected hosts",
+      "Eradicate: patch the exploited service and remove the malware",
+      "Recover: rebuild affected hosts and review segmentation"
+    ]
+  },
+  "Backdoor": {
+    "mitre": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol"
+      },
+      {
+        "id": "T1205",
+        "name": "Traffic Signaling"
+      }
+    ],
+    "tactic": "Command and Control / Persistence",
+    "nist_csf": [
+      "DE.AE",
+      "RS.AN"
+    ],
+    "iso27001": [
+      "A.8.16",
+      "A.5.24"
+    ],
+    "impact": 5,
+    "cia": [
+      "C",
+      "I"
+    ],
+    "rationale": "Backdoor traffic suggests persistent covert access.",
+    "flow_evidence_limit": "Which backdoor technique is used cannot be told from flows; T1205 is a candidate, not a finding.",
+    "recommended_actions": [
+      "Detect: look for unexpected listening services and covert channels",
+      "Contain: isolate the host",
+      "Eradicate: remove the backdoor and close the access path",
+      "Recover: reimage and audit accounts"
+    ]
+  },
+  "Generic": {
+    "mitre": [],
+    "tactic": "Unclassified",
+    "nist_csf": [
+      "DE.AE"
+    ],
+    "iso27001": [
+      "A.8.16"
+    ],
+    "impact": 2,
+    "cia": [],
+    "rationale": "UNSW Generic is a dataset-specific category (attacks against block ciphers regardless of configuration) with no clear ATT&CK technique.",
+    "flow_evidence_limit": "No technique is claimed; an analyst must classify the activity.",
+    "recommended_actions": [
+      "Detect: review the flow context",
+      "Contain: monitor the source",
+      "Triage: analyst review"
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "checked_utc": "2026-12-05T19:47:32+00:00",
+  "attack_version": "20.1",
+  "source": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json",
+  "failures": 0,
+  "results": [
+    {
+      "family": "PortScan",
+      "id": "T1046",
+      "our_name": "Network Service Discovery",
+      "official_name": "Network Service Discovery",
+      "official_tactics": [
+        "discovery"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "PortScan",
+      "id": "T1595",
+      "our_name": "Active Scanning",
+      "official_name": "Active Scanning",
+      "official_tactics": [
+        "reconnaissance"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "BruteForce",
+      "id": "T1110.001",
+      "our_name": "Password Guessing",
+      "official_name": "Password Guessing",
+      "official_tactics": [
+        "credential-access"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "DoS",
+      "id": "T1499",
+      "our_name": "Endpoint Denial of Service",
+      "official_name": "Endpoint Denial of Service",
+      "official_tactics": [
+        "impact"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "DDoS",
+      "id": "T1498",
+      "our_name": "Network Denial of Service",
+      "official_name": "Network Denial of Service",
+      "official_tactics": [
+        "impact"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "WebAttack",
+      "id": "T1190",
+      "our_name": "Exploit Public-Facing Application",
+      "official_name": "Exploit Public-Facing Application",
+      "official_tactics": [
+        "initial-access"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Botnet",
+      "id": "T1071",
+      "our_name": "Application Layer Protocol",
+      "official_name": "Application Layer Protocol",
+      "official_tactics": [
+        "command-and-control"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Infiltration",
+      "id": "T1105",
+      "our_name": "Ingress Tool Transfer",
+      "official_name": "Ingress Tool Transfer",
+      "official_tactics": [
+        "command-and-control"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Infiltration",
+      "id": "T1046",
+      "our_name": "Network Service Discovery",
+      "official_name": "Network Service Discovery",
+      "official_tactics": [
+        "discovery"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Heartbleed",
+      "id": "T1190",
+      "our_name": "Exploit Public-Facing Application",
+      "official_name": "Exploit Public-Facing Application",
+      "official_tactics": [
+        "initial-access"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Heartbleed",
+      "id": "T1212",
+      "our_name": "Exploitation for Credential Access",
+      "official_name": "Exploitation for Credential Access",
+      "official_tactics": [
+        "credential-access"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Reconnaissance",
+      "id": "T1595",
+      "our_name": "Active Scanning",
+      "official_name": "Active Scanning",
+      "official_tactics": [
+        "reconnaissance"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Reconnaissance",
+      "id": "T1046",
+      "our_name": "Network Service Discovery",
+      "official_name": "Network Service Discovery",
+      "official_tactics": [
+        "discovery"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Analysis",
+      "id": "T1595",
+      "our_name": "Active Scanning",
+      "official_name": "Active Scanning",
+      "official_tactics": [
+        "reconnaissance"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Fuzzers",
+      "id": "T1595.002",
+      "our_name": "Vulnerability Scanning",
+      "official_name": "Vulnerability Scanning",
+      "official_tactics": [
+        "reconnaissance"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Exploits",
+      "id": "T1190",
+      "our_name": "Exploit Public-Facing Application",
+      "official_name": "Exploit Public-Facing Application",
+      "official_tactics": [
+        "initial-access"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Exploits",
+      "id": "T1203",
+      "our_name": "Exploitation for Client Execution",
+      "official_name": "Exploitation for Client Execution",
+      "official_tactics": [
+        "execution"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Exploits",
+      "id": "T1210",
+      "our_name": "Exploitation of Remote Services",
+      "official_name": "Exploitation of Remote Services",
+      "official_tactics": [
+        "lateral-movement"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Shellcode",
+      "id": "T1190",
+      "our_name": "Exploit Public-Facing Application",
+      "official_name": "Exploit Public-Facing Application",
+      "official_tactics": [
+        "initial-access"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Shellcode",
+      "id": "T1203",
+      "our_name": "Exploitation for Client Execution",
+      "official_name": "Exploitation for Client Execution",
+      "official_tactics": [
+        "execution"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Worms",
+      "id": "T1210",
+      "our_name": "Exploitation of Remote Services",
+      "official_name": "Exploitation of Remote Services",
+      "official_tactics": [
+        "lateral-movement"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Backdoor",
+      "id": "T1071",
+      "our_name": "Application Layer Protocol",
+      "official_name": "Application Layer Protocol",
+      "official_tactics": [
+        "command-and-control"
+      ],
+      "status": "OK"
+    },
+    {
+      "family": "Backdoor",
+      "id": "T1205",
+      "our_name": "Traffic Signaling",
+      "official_name": "Traffic Signaling",
+      "official_tactics": [
+        "stealth",
+        "persistence",
+        "command-and-control"
+      ],
+      "status": "OK"
+    }
+  ]
+}

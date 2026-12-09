@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "evidence": "SRC: control names checked by Ahmed Yasser on 2026-12-06 against NIST CSWP 29 (CSF 2.0); ISO/IEC 27001:2022 Annex A titles (isms.online, advisera lists); impact and rationale: docs/grc_methodology.md section 4 with the CIC-IDS2017 and UNSW-NB15 dataset descriptions",
+    "human_review": "Ahmed Yasser, 2026-12-06, against NIST CSWP 29 (CSF 2.0); ISO/IEC 27001:2022 Annex A titles (isms.online, advisera lists); impact and rationale: docs/grc_methodology.md section 4 with the CIC-IDS2017 and UNSW-NB15 dataset descriptions"
+  },
+  "nist_csf": {
+    "DE.AE": "Adverse Event Analysis",
+    "DE.CM": "Continuous Monitoring",
+    "ID.RA": "Risk Assessment",
+    "PR.AA": "Identity Management, Authentication, and Access Control",
+    "PR.IR": "Technology Infrastructure Resilience",
+    "PR.PS": "Platform Security",
+    "RS.AN": "Incident Analysis",
+    "RS.MA": "Incident Management"
+  },
+  "iso27001": {
+    "A.5.7": "Threat intelligence",
+    "A.5.17": "Authentication information",
+    "A.5.24": "Information security incident management planning and preparation",
+    "A.5.25": "Assessment and decision on information security events",
+    "A.5.26": "Response to information security incidents",
+    "A.8.5": "Secure authentication",
+    "A.8.6": "Capacity management",
+    "A.8.8": "Management of technical vulnerabilities",
+    "A.8.16": "Monitoring activities",
+    "A.8.20": "Networks security",
+    "A.8.22": "Segregation of networks",
+    "A.8.26": "Application security requirements",
+    "A.8.28": "Secure coding"
+  }
+}

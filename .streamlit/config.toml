@@ -1,0 +1,18 @@
+# Applies when Streamlit is started from the repository root. Safe defaults for the demo page.
+[server]
+address = "127.0.0.1"          # listen on this computer only; the default listens on the whole network
+enableXsrfProtection = true
+enableCORS = true
+maxUploadSize = 25             # MB, same as sentinelx_grc.limits.MAX_BYTES
+
+[browser]
+gatherUsageStats = false       # no telemetry, no e-mail prompt
+
+[theme]
+# Dark "security console" look: high contrast, one green accent. Delete this block to follow the browser theme.
+base = "dark"
+primaryColor = "#059669"
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#192134"
+textColor = "#F8FAFC"
+font = "sans serif"

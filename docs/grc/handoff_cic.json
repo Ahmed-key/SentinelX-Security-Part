@@ -1,0 +1,67 @@
+{
+  "label": "MEASURED on the AI side's test-split hand-off; the flows are a weighted sample, not operational traffic",
+  "folder": "security_handoff_cic_ids2017",
+  "window": "5min",
+  "floor": 0.05,
+  "flag_threshold": 0.5,
+  "recomputed_from_files": {
+    "n_flows": 40563,
+    "family_accuracy": 0.997683,
+    "family_accuracy_weighted": 0.99779,
+    "argmax_agreement": 1.0,
+    "proba_rows_sum_to_one_max_deviation": 1.1102230246251565e-15,
+    "ece_weighted": 0.000866
+  },
+  "stated_by_ai_side": {
+    "generated_utc": "2026-12-08T00:35:19+00:00",
+    "families_absent_from_test": [
+      "Heartbleed",
+      "Infiltration"
+    ],
+    "family_accuracy": 0.9976826171634248,
+    "family_accuracy_weighted": 0.9977896792382195
+  },
+  "stated_numbers_match": {
+    "n_flows": true,
+    "family_accuracy": true,
+    "family_accuracy_weighted": true,
+    "argmax_agreement": true,
+    "ece_weighted": true,
+    "confusion_counts": true
+  },
+  "windows": {
+    "total": 7136,
+    "flagged": 80,
+    "flagged_with_attack_flow": 40,
+    "flagged_without_attack_flow": 40,
+    "attack_windows": 41,
+    "attack_windows_not_flagged": 1,
+    "family_agreement_in_flagged_attack_windows": {
+      "agree": 40,
+      "of": 40
+    },
+    "flagged_by_predicted_family": {
+      "Botnet": 31,
+      "DoS": 23,
+      "WebAttack": 13,
+      "BruteForce": 8,
+      "DDoS": 3,
+      "PortScan": 2
+    },
+    "flagged_distinct_hosts": 17,
+    "flagged_top_host": "172.16.0.1",
+    "flagged_top_host_windows": 26
+  },
+  "register_levels": {
+    "Critical": 44,
+    "High": 34,
+    "Medium": 2,
+    "Low": 0
+  },
+  "caveats": [
+    "The flows are a weighted sample: small classes are over-represented and consecutive flows are missing, so window counts and flow counts are not operational volumes and the flagged-window counts do not transfer to live traffic.",
+    "The family seen in a window is the most common true family among its attack flows, as in the team's build_windows; a window that mixes families is counted once.",
+    "src_ip is the raw Source IP of the flow record and is not direction-corrected.",
+    "Families with no test rows (see stated_by_ai_side.families_absent_from_test) have no estimate here."
+  ]
+}

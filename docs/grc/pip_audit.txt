@@ -1,0 +1,2 @@
+RAN on 2026-12-06 16:33 by 17_threat_model_evidence.ps1: pip-audit -r requirements.txt (exit code 0)
+No known vulnerabilities found
